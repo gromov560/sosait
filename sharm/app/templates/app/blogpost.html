@@ -1,0 +1,49 @@
+﻿{% extends "app/layout.html" %}
+
+
+{% block content %}
+{% if post_1.image %}
+<div style="text-align: center; margin-bottom: 20px;">
+    <img src="{{ post_1.image.url }}" alt="{{ post_1.title }}" style="max-width: 500px; height: auto; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+</div>
+{% endif %}
+<!-- СНАЧАЛА СТАТЬЯ -->
+<h2>{{ post_1.title }}</h2>
+<p><em>Published: {{ post_1.posted }}</em></p>
+
+<div class="blog-content">
+    {{ post_1.content|linebreaksbr }}
+</div>
+
+<hr>
+
+
+<h3>Comments</h3>
+
+{% for comment in comments %}
+<div class="comment">
+    <p><strong>{{ comment.author }}</strong> - {{ comment.date }}</p>
+    <p>{{ comment.text|linebreaksbr }}</p>
+</div>
+<hr>
+{% empty %}
+<p>No comments yet. Be the first to comment!</p>
+{% endfor %}
+
+
+{% if user.is_authenticated %}
+<h3>Add comment</h3>
+<form method="POST">
+    {% csrf_token %}
+    <div>
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Add comment</button>
+    </div>
+</form>
+{% else %}
+<p><a href="{% url 'login' %}">Log in</a> to add comments</p>
+{% endif %}
+
+<p><a href="{% url 'blog' %}">Back to blog</a></p>
+
+{% endblock %}

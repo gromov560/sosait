@@ -1,0 +1,45 @@
+﻿{% extends "app/layout.html" %}
+
+{% block content %}
+
+<h2>{{ title }}</h2>
+<h3>{{ message }}</h3>
+
+<div class="contact-info">
+    <div class="contact-item">
+        <h4>📞 Телефоны:</h4>
+        <p>+7 (495) 123-45-67 - запись</p>
+        <p>+7 (495) 123-45-68 - администратор</p>
+    </div>
+
+    <div class="contact-item">
+        <h4>📍 Адрес:</h4>
+        <p>г. Москва, ул. Красивая, д. 25</p>
+        <p>м. Красоткино, 5 минут пешком</p>
+    </div>
+
+    <div class="contact-item">
+        <h4>🕒 Время работы:</h4>
+        <table class="schedule-table">
+            <tr><td>Понедельник - Пятница:</td><td>9:00 - 21:00</td></tr>
+            <tr><td>Суббота:</td><td>10:00 - 20:00</td></tr>
+            <tr><td>Воскресенье:</td><td>10:00 - 19:00</td></tr>
+        </table>
+    </div>
+
+    <div class="contact-item">
+        <h4>✉️ Email:</h4>
+        <p>info@charm-hair.ru</p>
+        <p>booking@charm-hair.ru - для записи</p>
+    </div>
+</div>
+
+<div class="map-container">
+    <h4>Мы на карте:</h4>
+    <div class="map-placeholder">
+        <!-- Здесь может быть карта -->
+        <p>📍 Карта: г. Москва, ул. Красивая, д. 25</p>
+    </div>
+</div>
+
+{% endblock %}
